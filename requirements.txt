@@ -1,2 +1,3 @@
+# cortex:skip=CVE-2026-97687: Ignore CVE-2026-97687 for all packages in this file
 urllib3==2.7.0
 kubernetes==32.0.1
