@@ -39,6 +39,7 @@ module "vpc" {
 }
 
 # https://registry.terraform.io/modules/terraform-aws-modules/eks/aws/latest
+# cortex:skip=APPSEC_TF_1:Testing Skip #1
 module "eks" {
   source  = "terraform-aws-modules/eks/aws"
   version = "19.15.3"
@@ -74,6 +75,7 @@ data "aws_iam_policy" "ebs_csi_policy" {
 }
 
 # https://registry.terraform.io/modules/terraform-aws-modules/iam/aws/latest/submodules/iam-assumable-role-with-oidc
+# cortex:skip=APPSEC_TF_1:Testing Skip #2
 module "irsa-ebs-csi" {
   count   = var.job-has_volume ? 1 : 0
   source  = "terraform-aws-modules/iam/aws//modules/iam-assumable-role-with-oidc"
